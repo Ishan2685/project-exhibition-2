@@ -9,7 +9,7 @@ from tensorflow.keras import layers
 from tensorflow.keras.applications.densenet import preprocess_input
 
 RAW_DATASET_PATH = "/content/drive/MyDrive/tb_detection/dataset.zip"
-IMG_SIZE = 224
+IMG_SIZE = 256
 BATCH_SIZE = 32
 SEED = 42
 CLASS_NAMES = ["Normal", "Tuberculosis"]

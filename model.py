@@ -1,4 +1,3 @@
-%%writefile model.py
 import matplotlib.pyplot as plt
 import numpy as np
 import tensorflow as tf
@@ -7,7 +6,7 @@ from tensorflow.keras.applications import DenseNet121
 
 
 def build_tb_model(
-    img_size: int = 224,
+    img_size: int = 256,
     dropout_rate: float = 0.3,
     learning_rate: float = 1e-3,
 ):
@@ -125,11 +124,11 @@ def overlay_gradcam(
 
 
 if __name__ == "__main__":
-    model, base_model = build_tb_model(img_size=224)
+    model, base_model = build_tb_model(img_size=256)
     print(f"Model built: {model.name}")
     print(f"Total params: {model.count_params():,}")
     print(f"Grad-CAM target layer: {find_last_spatial_layer(model)}")
 
-    dummy_input = tf.zeros((1, 224, 224, 3), dtype=tf.float32)
+    dummy_input = tf.zeros((1, 256, 256, 3), dtype=tf.float32)
     heatmap = make_gradcam_heatmap(dummy_input, model)
     print(f"Grad-CAM test passed! Heatmap shape: {heatmap.shape}")

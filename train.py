@@ -25,7 +25,7 @@ from dataset import (
 )
 
 PROJECT_DIR = Path("/content/drive/MyDrive/tb_detection")
-MODEL_SAVE_PATH = PROJECT_DIR / "best_tb_model.keras"
+MODEL_SAVE_PATH = PROJECT_DIR / "best_tb_model_256.keras"
 STAGE2_TEMP_PATH = Path("/content/stage2_best.keras")
 OUTPUT_DIR = PROJECT_DIR / "outputs"
 

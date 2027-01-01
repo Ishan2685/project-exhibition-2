@@ -9,7 +9,7 @@ End-to-end chest X-ray screening project built with TensorFlow/Keras and Streaml
 - `model.py` — Pretrained DenseNet-121 backbone with 2-phase training (frozen warm-up + fine-tuning).
 - `train.py` — Training loop, evaluation metrics, ROC/confusion-matrix plotting, and Grad-CAM generation.
 - `app.py` — Streamlit web app wired to `dataset.py` preprocessing and validation-tuned thresholds.
-- `best_tb_model.keras` — Final trained model (~38 MB).
+- `best_tb_model_256.keras` — Final trained model (~38 MB).
 
 ## Shortcut Cleanup Audit
 Before cleanup, the raw Kaggle dataset produced inflated accuracy (**99.37%**) driven by non-lung shortcuts (border/contrast differences, corner markers, redaction boxes, and letterbox padding).
@@ -20,19 +20,17 @@ Cleanup steps:
 3. Cropped dHash (Hamming threshold `6`) near-duplicate pruning.
 4. Grayscale decoding, fixed border cropping, per-image z-score normalization, and 50/50 class balancing.
 
-**Final cleaned dataset:** `1,898` unique Normal and `534` unique TB scans, balanced to `534` per class (`1,068` total) -> **747 Train / 160 Val / 161 Test** (`81` Normal, `80` TB).
+**Final cleaned dataset:** `3,500` unique Normal and `697` unique TB scans, balanced to `697` per class (`1,394` total) -> **975 Train / 209 Val / 210 Test** (`105` Normal, `105` TB).
 
-## Held-Out Test Results (81 Normal / 80 TB)
+## Held-Out Test Results (105 Normal / 105 TB)
 Thresholds were tuned strictly on the **validation set** (never the test set).
 
 | Operating Point | Threshold | Accuracy | Sensitivity (TB Recall) | Specificity (Normal Recall) | TB F1 | FP / FN |
 |---|---:|---:|---:|---:|---:|---|
-| Default cutoff | `0.5000` | 83.23% | 66.25% | 100.00% | 0.7970 | 0 / 27 |
-| Lowered cutoff | `0.4000` | 84.47% | 70.00% | 98.77% | 0.8175 | 1 / 24 |
-| Youden (Balanced) | `0.2275` | 89.44% | 83.75% | 95.06% | 0.8874 | 4 / 13 |
-| **Screening (>=95% val recall, app default)** | **`0.1255`** | **90.06%** | **88.75%** | **91.36%** | **0.8987** | **7 / 9** |
-
-**Test ROC-AUC:** `0.9676`
+| Default cutoff | `0.5000` | 86.67% | 73.33% | 100.00% | 0.8462 | 0 / 28 |
+| Youden (Balanced) | `0.1739` | 95.24% | 92.38% | 98.10% | 0.9510 | 2 / 8 |
+| **Screening (>=95% val recall, app default)** | **`0.1739`** | **95.24%** | **92.38%** | **98.10%** | **0.9510** | **2 / 8** |
+**Test ROC-AUC:** `0.9916`
 
 ## Results & Visuals
 ![Training Curves](outputs/training_curves.png)
