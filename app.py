@@ -14,16 +14,16 @@ if str(APP_DIR) not in sys.path:
 
 from dataset import IMG_SIZE, preprocess_single_image
 
-MODEL_PATH = APP_DIR / "best_tb_model.keras"
+MODEL_PATH = APP_DIR / "best_tb_model_256.keras"
 
 MODES = {
     "Screening (default)": {
-        "threshold": 0.1255,
-        "summary": "Val-tuned for >=95% TB recall | Test Acc: 90.06% · Sens: 88.75% · Spec: 91.36% (AUC 0.9676)",
+        "threshold": 0.1739,
+        "summary": "Val-tuned for >=95% TB recall | Test Acc: 95.24% · Sens: 92.38% · Spec: 98.10% (AUC 0.9916)",
     },
     "Balanced (Youden)": {
-        "threshold": 0.2275,
-        "summary": "Val-tuned Youden's J | Test Acc: 89.44% · Sens: 83.75% · Spec: 95.06% (AUC 0.9676)",
+        "threshold": 0.1739,
+        "summary": "Val-tuned Youden's J | Test Acc: 95.24% · Sens: 92.38% · Spec: 98.10% (AUC 0.9916)",
     },
 }
 
