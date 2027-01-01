@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Chest X-Ray</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="center-stage">
+    <section class="card" id="mainCard" aria-label="Chest X-ray screening">
+      <!-- Upload View -->
+      <div id="uploadView">
+        <div class="card-header">
+          <h1>Upload Chest X-Ray</h1>
+          <span class="hint">PNG / JPG · Max 16 MB</span>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a chest X-ray image">
+          <input id="fileInput" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden />
+          <div id="dropzoneEmpty" class="dropzone-empty">
+            <div class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 16V4" />
+                <path d="m7 9 5-5 5 5" />
+                <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+            </div>
+            <p class="drop-title">Drop an X-ray here or <span>browse files</span></p>
+            <p class="drop-sub">Images are cropped, converted to grayscale, and z-score normalized before scoring.</p>
+          </div>
+          <div id="dropzonePreview" class="dropzone-preview hidden">
+            <img id="localPreviewImg" alt="Selected X-ray preview" />
+            <div class="preview-meta">
+              <span id="previewFileName" class="file-name"></span>
+              <button type="button" id="clearFileBtn" class="text-btn">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="analyzeBtn" class="btn-primary hidden" disabled>Analyze X-Ray</button>
+        <p id="errorBox" class="inline-error hidden" role="alert"></p>
+      </div>
+
+      <!-- Loading View -->
+      <div id="loadingView" class="loading-view hidden" aria-live="polite">
+        <div class="spinner"></div>
+        <p class="loading-title">Analyzing X-Ray…</p>
+        <p class="loading-sub">Running DenseNet-121 &amp; Grad-CAM.</p>
+      </div>
+
+      <!-- Result View -->
+      <div id="resultView" class="result-view hidden" aria-live="polite">
+        <div id="statusBanner" class="status-banner">
+          <div class="status-icon" id="statusIcon" aria-hidden="true"></div>
+          <div>
+            <h2 id="statusTitle">Classification</h2>
+            <p id="statusSubtitle"></p>
+          </div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-card">
+            <span class="metric-label">Predicted p(TB)</span>
+            <span class="metric-value mono" id="metricProb">—</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Threshold</span>
+            <span class="metric-value mono" id="metricThreshold">—</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Result</span>
+            <span class="metric-value" id="metricClass">—</span>
+          </div>
+        </div>
+
+        <div class="images-grid">
+          <figure class="image-card">
+            <button type="button" class="image-btn" data-caption="Original Uploaded X-Ray">
+              <img id="resOriginalImg" alt="Original uploaded chest X-ray" />
+            </button>
+            <figcaption>Original</figcaption>
+          </figure>
+          <figure class="image-card">
+            <button type="button" class="image-btn" data-caption="Preprocessed Input (Cropped & Grayscale)">
+              <img id="resPreprocessedImg" alt="Preprocessed chest X-ray" />
+            </button>
+            <figcaption>Preprocessed</figcaption>
+          </figure>
+          <figure class="image-card">
+            <button type="button" class="image-btn" data-caption="Grad-CAM Attention Overlay">
+              <img id="resGradcamImg" alt="Grad-CAM attention overlay" />
+            </button>
+            <figcaption>Grad-CAM</figcaption>
+          </figure>
+        </div>
+        <p id="gradcamNote" class="inline-error hidden"></p>
+
+        <button type="button" id="resetBtn" class="btn-secondary">Upload another X-ray</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Enlarged image view">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <button type="button" id="lightboxClose" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <img id="lightboxImg" alt="Enlarged preview" />
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>

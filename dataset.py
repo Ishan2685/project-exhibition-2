@@ -4,7 +4,6 @@ from pathlib import Path
 
 import numpy as np
 import tensorflow as tf
-from sklearn.model_selection import train_test_split
 from tensorflow.keras import layers
 from tensorflow.keras.applications.densenet import preprocess_input
 
@@ -185,6 +184,8 @@ def get_datasets(
     filepaths, labels = load_balanced_filepaths(
         dataset_dir, balance_classes=balance_classes, seed=seed
     )
+
+    from sklearn.model_selection import train_test_split
 
     X_train, X_temp, y_train, y_temp = train_test_split(
         filepaths, labels, test_size=0.30, stratify=labels, random_state=seed

@@ -1,6 +1,6 @@
 # Tuberculosis Detection from Chest X-Rays (DenseNet-121)
 
-End-to-end chest X-ray screening project built with TensorFlow/Keras and Streamlit, focused on **eliminating dataset shortcut learning** to report honest evaluation metrics.
+End-to-end chest X-ray screening project built with TensorFlow/Keras, Flask, and an HTML/CSS/JS web interface, focused on **eliminating dataset shortcut learning** to report honest evaluation metrics.
 
 > **Disclaimer:** Educational and research demo only — not a medical device or clinical diagnosis.
 
@@ -8,7 +8,8 @@ End-to-end chest X-ray screening project built with TensorFlow/Keras and Streaml
 - `dataset.py` — Exact MD5 deduplication, grayscale decoding, fixed border crop (`top=0.08, bottom=0.88, left=0.10, right=0.90`), per-image z-score contrast normalization, and class balancing.
 - `model.py` — Pretrained DenseNet-121 backbone with 2-phase training (frozen warm-up + fine-tuning).
 - `train.py` — Training loop, evaluation metrics, ROC/confusion-matrix plotting, and Grad-CAM generation.
-- `app.py` — Streamlit web app wired to `dataset.py` preprocessing and validation-tuned thresholds.
+- `app.py` — Flask backend API serving the web UI, `dataset.py` preprocessing, model inference, and Grad-CAM generation.
+- `index.html`, `styles.css`, `script.js` — Standalone HTML/CSS/JS web frontend wired to `/api/config` and `/api/predict` with validation-tuned thresholds and interactive cutoff exploration.
 - `best_tb_model_256.keras` — Final trained model (~38 MB).
 
 ## Shortcut Cleanup Audit
@@ -33,9 +34,9 @@ Thresholds were tuned strictly on the **validation set** (never the test set).
 **Test ROC-AUC:** `0.9916`
 
 ## Results & Visuals
-![Training Curves](outputs/training_curves.png)
-![Evaluation Plots](outputs/evaluation_plots.png)
-![Grad-CAM After Cleanup](outputs/gradcam_after_cleanup.png)
+![Training Curves](outputs/Copy%20of%20training_curves.png)
+![Evaluation Plots](outputs/Copy%20of%20evaluation_plots.png)
+![Grad-CAM After Cleanup](outputs/Copy%20of%20gradcam_after_cleanup.png)
 
 ## Notes & Limitations
 - **Grad-CAM** is used solely as a coarse shortcut-debugging visual, not clinical localization (DenseNet-121's final feature map is heavily downsampled and lacks radiologist lesion-mask validation).
@@ -44,5 +45,6 @@ Thresholds were tuned strictly on the **validation set** (never the test set).
 ## Run Locally
 ```bash
 pip install -r requirements.txt
-streamlit run app.py
+python app.py
 ```
+Then open `http://127.0.0.1:5000` in your browser.
