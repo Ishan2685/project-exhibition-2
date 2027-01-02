@@ -75,7 +75,7 @@ body {
 }
 
 .card.is-result {
-  max-width: 780px;
+  max-width: 620px;
 }
 
 .card-header {
@@ -374,8 +374,8 @@ h2 {
 
 .images-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
   margin-top: 16px;
 }
 

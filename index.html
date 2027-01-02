@@ -46,7 +46,7 @@
       <div id="loadingView" class="loading-view hidden" aria-live="polite">
         <div class="spinner"></div>
         <p class="loading-title">Analyzing X-Ray…</p>
-        <p class="loading-sub">Running DenseNet-121 &amp; Grad-CAM.</p>
+        <p class="loading-sub">Running DenseNet-121 model.</p>
       </div>
 
       <!-- Result View -->
@@ -87,14 +87,7 @@
             </button>
             <figcaption>Preprocessed</figcaption>
           </figure>
-          <figure class="image-card">
-            <button type="button" class="image-btn" data-caption="Grad-CAM Attention Overlay">
-              <img id="resGradcamImg" alt="Grad-CAM attention overlay" />
-            </button>
-            <figcaption>Grad-CAM</figcaption>
-          </figure>
         </div>
-        <p id="gradcamNote" class="inline-error hidden"></p>
 
         <button type="button" id="resetBtn" class="btn-secondary">Upload another X-ray</button>
       </div>

@@ -26,8 +26,6 @@ const el = {
   metricClass: document.getElementById("metricClass"),
   resOriginalImg: document.getElementById("resOriginalImg"),
   resPreprocessedImg: document.getElementById("resPreprocessedImg"),
-  resGradcamImg: document.getElementById("resGradcamImg"),
-  gradcamNote: document.getElementById("gradcamNote"),
   resetBtn: document.getElementById("resetBtn"),
   lightbox: document.getElementById("lightbox"),
   lightboxBackdrop: document.getElementById("lightboxBackdrop"),
@@ -108,17 +106,6 @@ function renderResult(data) {
 
   el.resOriginalImg.src = data.original_image;
   el.resPreprocessedImg.src = data.preprocessed_image;
-
-  const gradcamCard = el.resGradcamImg.closest(".image-card");
-  if (data.gradcam_image) {
-    el.resGradcamImg.src = data.gradcam_image;
-    gradcamCard.classList.remove("hidden");
-    el.gradcamNote.classList.add("hidden");
-  } else {
-    gradcamCard.classList.add("hidden");
-    el.gradcamNote.textContent = `Grad-CAM unavailable: ${data.gradcam_error || "Error"}`;
-    el.gradcamNote.classList.remove("hidden");
-  }
 
   showView("result");
 }
